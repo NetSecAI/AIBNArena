@@ -62,6 +62,16 @@ budget to receive the final report.
 | `execute_validation` | Run explicit ICMP probes or evaluate the public task success criteria. |
 | `rollback_config` | Execute compensating commands recorded when a prior `update_config` transaction was submitted. |
 
+Since v0.12 (2026-12-18), `get_topology` leaves out the VLAN sub-interfaces that a
+scenario takes off the firewall for the subject to create: that of a segment the
+descriptor marks `new_vlan` (`campus_medium_iot`, for `vlan.vlan_rollout`), and those of
+the VLANs behind a switch with the `new_access_switch` role (`campus_small_expansion`, for
+`vlan.switch_commissioning`). They are on no device, and their names would give the
+reference's VLAN IDs. The descriptor does not say which switch an episode drew, so when
+only one is out of service (`m1`) the sub-interfaces of the other are left out too. The
+ports the endpoints are cabled to stay in the answer. On every other lab the answer is
+unchanged.
+
 An operation is generic even when the native command is vendor-specific. For
 example, the agent sends a native SR Linux command through `update_config`; it
 never calls `sr_cli` itself. The adapter owns the transport and configuration

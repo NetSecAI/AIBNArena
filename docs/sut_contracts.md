@@ -47,6 +47,18 @@ is deliberately opaque.
 `success_criteria` may express a public Connectivity, QoS, or Security SLO. It
 is intent context, not a hint about how the fault was injected.
 
+A change request injects no fault at all: `vlan.vlan_isolation_provisioning` asks
+for a VLAN that isolates a user group with a service. Its criterion,
+`segment_isolation`, measures the paths the request names, which travel in
+`observation.segment_isolation` (`members`, and the `reachable_paths`,
+`same_segment_paths`, `isolated_paths` and `preserved_paths` as
+`source->destination`), on the addresses the members hold when measured.
+`filtering.secure_service` ("Secure web_http") is the other one: its criterion,
+`service_publication`, reads `observation.service_publication` (`source`, the
+`service` host, its `port` and `transport`, and the `closed_hosts` of its zone): the
+source must open the service port, and no other TCP port those hosts listen on, nor a
+ping. `lab_connectivity` is declared beside it, since the request closes no path.
+
 ## ANI
 
 The SUT may use only the generic ANI operations:

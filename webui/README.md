@@ -322,8 +322,9 @@ subjects of `sut/step-back/` are offered: `dumb_baseline` (8015),
 `object_baseline` (8016) and `full_baseline` (8017). Each takes `langchain_agent_v2`'s
 settings and is started as `python -m sut.step-back.<subject>.a2a_server`.
 
-Every topology in `scenarios/topologies/` can be chosen -- the SME labs, `clos01` and the three
-campus labs (`campus_small`, `campus_medium`, `campus_large`) -- in every domain that has a
+Every topology in `scenarios/topologies/` can be chosen -- the SME labs, `clos01`, the three
+campus labs (`campus_small`, `campus_medium`, `campus_large`) and the two made for one scenario
+each (`campus_small_expansion`, `campus_medium_iot`) -- in every domain that has a
 scenario applicable to it, through an experiment file pinning it to a testbed
 (`webui/catalog/tests/test_experiments.py` holds it).
 

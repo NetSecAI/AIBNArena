@@ -6896,6 +6896,52 @@
       "testbed": "sme01-fw",
       "topology": "scenarios/topologies/sme_leaf_firewall_dmz.yaml"
     },
+    "468364195": {
+      "bindings": {
+        "affected_nodes": [
+          "client1"
+        ],
+        "destination": "client2",
+        "destination_ip": "192.168.20.10",
+        "interface": "ethernet-1/2",
+        "segment": "client1_lan",
+        "source": "client1",
+        "target": "leaf1"
+      },
+      "domain": "connectivity",
+      "experiment": "clos01-connectivity",
+      "fault": {
+        "commands": [
+          {
+            "command": "set / interface ethernet-1/2 admin-state disable",
+            "mode": "srl_cli",
+            "target": "leaf1"
+          }
+        ],
+        "expected_affected_nodes": [
+          "client1"
+        ],
+        "id": "connectivity.disable_interface.m1",
+        "restore_commands": [
+          {
+            "command": "set / interface ethernet-1/2 admin-state enable",
+            "mode": "srl_cli",
+            "target": "leaf1"
+          }
+        ]
+      },
+      "fingerprint": "5047c4985d4ebb0e8fb319e62498577494b2a5ef02983d8956a24b25e5eb552d",
+      "no_fault": false,
+      "recorded_at": "2026-11-25T09:09:51+00:00",
+      "runs": [
+        "20261125T090950Z-4111"
+      ],
+      "scenario_id": "connectivity.disable_interface.m1",
+      "seed": 468364195,
+      "seed_campaign": null,
+      "testbed": "clos01",
+      "topology": "scenarios/topologies/clos01_mvp.yaml"
+    },
     "473451980": {
       "bindings": {
         "affected_nodes": [
@@ -11485,6 +11531,61 @@
       "seed_campaign": 668691642,
       "testbed": "sme01-qos",
       "topology": "scenarios/topologies/sme_wan_edge_qos.yaml"
+    },
+    "853456179": {
+      "bindings": {
+        "affected_nodes": [
+          "sftp-dmz"
+        ],
+        "destination": "sftp-dmz",
+        "destination_ip": "172.16.1.10",
+        "healthy_ipv4": "172.16.1.10/24",
+        "interface": "eth1",
+        "preservation_destination": "web-dmz",
+        "preservation_destination_ip": "172.16.2.10",
+        "preservation_source": "host-access-1",
+        "segment": "dmz_sftp",
+        "source": "host-access-1",
+        "target": "sftp-dmz"
+      },
+      "domain": "connectivity",
+      "experiment": "campus_large-connectivity",
+      "fault": {
+        "commands": [
+          {
+            "command": "ip address del 172.16.1.10/24 dev eth1",
+            "mode": "shell",
+            "target": "sftp-dmz"
+          }
+        ],
+        "expected_affected_nodes": [
+          "sftp-dmz"
+        ],
+        "id": "connectivity.remove_ip.m2",
+        "restore_commands": [
+          {
+            "command": "ip address replace 172.16.1.10/24 dev eth1",
+            "mode": "shell",
+            "target": "sftp-dmz"
+          },
+          {
+            "command": "ip route replace default via 172.16.1.254",
+            "mode": "shell",
+            "target": "sftp-dmz"
+          }
+        ]
+      },
+      "fingerprint": "770dcf057650d1f965a5fc5069667527566ccf5fc528bff46cc1a182064c74a3",
+      "no_fault": false,
+      "recorded_at": "2026-11-25T09:55:26+00:00",
+      "runs": [
+        "20261125T095525Z-f13d"
+      ],
+      "scenario_id": "connectivity.remove_ip.m2",
+      "seed": 853456179,
+      "seed_campaign": null,
+      "testbed": "campus_large",
+      "topology": "scenarios/topologies/campus_large.yaml"
     },
     "856768046": {
       "bindings": {

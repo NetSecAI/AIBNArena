@@ -182,6 +182,42 @@ plausible:
 Blast radii are intersected with `endpoint_nodes()`, which keeps `admin1` out of
 expectations no connectivity check covers.
 
+### Change request: an isolated VLAN
+
+`vlan.vlan_isolation_provisioning` (experiment `sme01-vlan-isolation.toml`) breaks
+nothing. On the reference network every endpoint reaches `app1`; the subject is asked to
+create a VLAN that isolates the finance users (`finance1`) together with `app1`, in both
+directions, without breaking the paths between the other endpoints. The precise wording
+states the plan the compiler derives: VLAN 70, `10.10.70.0/24`, `finance1` at `.10`,
+`app1` at `.100`, gateway `10.10.70.1` on spine1.
+
+The two members sit on leaf2 on purpose. A VLAN carried by both leaves would be bridged
+between them by both spines, a layer-2 loop this lab has no spanning tree to break, so
+the binder only draws a group and a service attached to the same access switch.
+
+What is judged, on the addresses the members hold when measured:
+
+| Phase | Probe | Passes when |
+|---|---|---|
+| expected degradation | `open_paths` | at least one of the 16 paths to close still answers (the request is not already met) |
+| repair | `member_paths` | `finance1` and `app1` reach each other |
+| repair | `shared_broadcast_domain` | `finance1` reaches `app1` with a TTL of 1, so no router lies between them |
+| repair | `closed_border` | none of `user1`, `guest1`, `web1`, `external1` gets a reply from a member, nor a member from them |
+| preservation | `unaffected_paths` | the six required paths of `web1` still answer |
+
+A gateway that keeps routing VLAN 70 in the `default` ip-vrf fails `closed_border`; a
+dedicated ip-vrf, no IRB at all, or a filter on the IRB pass. The repair convergence
+waits only on the required paths that do not touch the members, since the request
+closes the others on purpose.
+
+Checked on a fresh deployment (2026-11-18), with changes sent through the ANI as a
+subject sends them: on the reference network the degradation oracle saw 16 open paths
+and `finance1 -> app1` failed at TTL 1 (spine1 routes it). With VLAN 70 on leaf2,
+`irb0.70` in an ip-vrf of its own on both spines and the two hosts re-addressed, every
+phase passed, the subject's own `segment_isolation` check included, and a full
+lifecycle run with that solution scripted as the subject scored `success: true`. Moving
+spine1's `irb0.70` into `default` then leaked 16 of 16 paths.
+
 ### Still open
 
 The blast-radius oracle (layer 3 of the original analysis) is unchanged. It
