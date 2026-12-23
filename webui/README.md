@@ -323,8 +323,8 @@ subjects of `sut/step-back/` are offered: `dumb_baseline` (8015),
 settings and is started as `python -m sut.step-back.<subject>.a2a_server`.
 
 Every topology in `scenarios/topologies/` can be chosen -- the SME labs, `clos01`, the three
-campus labs (`campus_small`, `campus_medium`, `campus_large`) and the two made for one scenario
-each (`campus_small_expansion`, `campus_medium_iot`) -- in every domain that has a
+campus labs (`campus_small`, `campus_medium`, `campus_large`) and the three made for one scenario
+each (`campus_small_expansion`, `campus_medium_iot`, `campus_small_dmz`) -- in every domain that has a
 scenario applicable to it, through an experiment file pinning it to a testbed
 (`webui/catalog/tests/test_experiments.py` holds it).
 
